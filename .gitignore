@@ -31,3 +31,10 @@ venv/
 # Build
 dist/
 build/
+
+# Working files: everything in this folder is published on the website,
+# so keep programs, documents and scripts out of it.
+/gh
+*.docx
+*.rtf
+*.py
