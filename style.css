@@ -52,6 +52,8 @@
 
 html {
     scroll-behavior: smooth;
+    /* Menu links like about.html#leadership stop below the sticky menu bar, not under it */
+    scroll-padding-top: 80px;
     font-size: 90%;
 }
 
