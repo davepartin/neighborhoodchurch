@@ -1973,6 +1973,53 @@ form {
     height: 500px;
 }
 
+#discipleship .ministry-gallery {
+    height: auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.discipleship-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.discipleship-logo-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    background: var(--nc-white);
+    border: 1px solid #E2E8EE;
+    border-radius: 20px;
+    padding: clamp(1.75rem, 4vw, 3rem) clamp(1.5rem, 4vw, 2.75rem);
+    box-shadow: 0 10px 30px rgba(44, 62, 80, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.discipleship-logo-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(44, 62, 80, 0.12);
+}
+
+.discipleship-logo-card:focus-visible {
+    outline: 3px solid var(--nc-dark);
+    outline-offset: 3px;
+}
+
+.discipleship-logo-card img {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    display: block;
+}
+
 .ministry-text h2 {
     margin-bottom: 1.5rem;
 }

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Welcome | Neighborhood Church</title>
     <meta name="description"
-        content="Welcome to Neighborhood Church in Overland Park. Connect with us, give, and register for upcoming events.">
+        content="Welcome to Neighborhood Church in Overland Park. Connect with us, give, register for upcoming events, and explore Growing Together discipleship.">
 
     <!-- QR-code-only page: intentionally kept out of search results -->
     <meta name="robots" content="noindex, nofollow">
@@ -37,9 +37,9 @@
             --font-heading: 'Montserrat', sans-serif;
             --font-body: 'Open Sans', sans-serif;
 
-            /* Same effective width as the 2×2 tile row, so the logo
-               lines up with two buttons side-by-side. */
-            --hub-grid-max: min(100%, 280px, calc(68dvh - 122px));
+            /* Same effective width as the 2×2 tile row, so the logo and
+               full-width 5th button line up with two buttons side-by-side. */
+            --hub-grid-max: min(100%, 280px, calc(56dvh - 110px));
         }
 
         * {
@@ -51,8 +51,8 @@
 
         html,
         body {
-            height: 100%;
-            overflow: hidden;
+            min-height: 100%;
+            overflow-x: hidden;
         }
 
         body {
@@ -87,19 +87,10 @@
         }
 
         .hub-logo {
-            width: 100%;
+            width: 75%;
             height: auto;
             display: block;
-            margin: 0 auto clamp(0.3rem, 1vh, 0.55rem);
-        }
-
-        .hub-header p {
-            font-family: var(--font-heading);
-            font-size: clamp(0.7rem, 3.1vw, 0.85rem);
-            color: var(--nc-gray);
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            font-weight: 600;
+            margin: 0 auto;
         }
 
         /* ---------- Button grid ---------- */
@@ -133,6 +124,11 @@
                 0 6px 18px rgba(44, 62, 80, 0.16),
                 0 1px 3px rgba(44, 62, 80, 0.1);
             transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hub-btn:focus-visible {
+            outline: 3px solid var(--nc-dark);
+            outline-offset: 3px;
         }
 
         .hub-btn:active {
@@ -196,6 +192,29 @@
             border-color: color-mix(in srgb, var(--nc-yellow) 78%, #000);
         }
 
+        .btn-discipleship {
+            grid-column: 1 / -1;
+            aspect-ratio: auto;
+            flex-direction: row;
+            justify-content: center;
+            padding: clamp(0.6rem, 1.8vh, 0.85rem) clamp(0.95rem, 4vw, 1.25rem);
+            background: var(--nc-white);
+            color: var(--nc-dark);
+            border-color: #D5DCE2;
+        }
+
+        .btn-discipleship .gt-logo-full {
+            display: block;
+            width: 100%;
+            max-width: 236px;
+            height: auto;
+        }
+
+        .btn-discipleship .gt-logo-mark,
+        .btn-discipleship .gt-compact-label {
+            display: none;
+        }
+
         /* ---------- Footer ---------- */
         .hub-footer {
             text-align: center;
@@ -210,34 +229,67 @@
             font-weight: 600;
         }
 
-        /* Landscape phones: one row of four, sized off the short axis */
+        /* Landscape phones: one row of five, sized off the short axis */
         @media (max-height: 500px) and (orientation: landscape) {
+            .hub {
+                max-width: 100%;
+                padding: 0.75rem 1rem;
+                gap: 0.75rem;
+            }
+
             .hub-header {
-                /* Keep the mark centered and shorter than the 4-col row */
-                max-width: min(188px, 48vh);
+                /* Keep the mark centered and shorter than the 5-col row */
+                max-width: min(176px, 44vh);
             }
 
             .hub-logo {
-                margin-bottom: 0.15rem;
+                width: 75%;
+                margin-bottom: 0;
             }
 
             .hub-grid {
-                grid-template-columns: repeat(4, 1fr);
-                max-width: min(100%, calc(220dvh - 236px), 682px);
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                gap: clamp(0.5rem, 1.5vw, 0.85rem);
+                max-width: min(100%, calc(220dvh - 180px), 680px);
             }
 
-            .hub-btn {
+            .hub-btn,
+            .btn-discipleship {
+                grid-column: auto;
                 aspect-ratio: 1;
-                border-radius: 18px;
+                flex-direction: column;
+                text-align: center;
+                gap: 0.3rem;
+                padding: 0.45rem 0.35rem;
+                border-radius: 16px;
             }
 
-            .hub-btn svg {
-                width: clamp(26px, 10vh, 37px);
-                height: clamp(26px, 10vh, 37px);
+            .hub-btn svg,
+            .btn-discipleship svg {
+                width: clamp(24px, 9vh, 34px);
+                height: clamp(24px, 9vh, 34px);
+            }
+
+            .hub-btn .label {
+                font-size: clamp(0.76rem, 2.2vw, 0.95rem);
             }
 
             .hub-btn .sub {
                 display: none;
+            }
+
+            .btn-discipleship .gt-logo-full {
+                display: none;
+            }
+
+            .btn-discipleship .gt-logo-mark {
+                display: block;
+                width: clamp(30px, 11vh, 42px);
+                height: auto;
+            }
+
+            .btn-discipleship .gt-compact-label {
+                display: block;
             }
         }
 
@@ -246,7 +298,12 @@
                 transition: none;
             }
 
-            .hub-btn:active {
+            .hub-btn:focus-visible {
+            outline: 3px solid var(--nc-dark);
+            outline-offset: 3px;
+        }
+
+        .hub-btn:active {
                 transform: none;
             }
         }
@@ -258,7 +315,6 @@
 
         <header class="hub-header">
             <img src="../NC_Logo_Green.png" alt="Neighborhood Church" class="hub-logo">
-            <p>Welcome &mdash; tap below</p>
         </header>
 
         <nav class="hub-grid">
@@ -304,6 +360,14 @@
                 </svg>
                 <span class="label">Events</span>
                 <span class="sub">Sign-up here</span>
+            </a>
+
+            <!-- Full-width 5th tile -->
+            <a class="hub-btn btn-discipleship" href="https://growingtogetherdiscipleship.com"
+                aria-label="Growing Together Discipleship Series">
+                <img src="gt-logo-landscape.webp" alt="" class="gt-logo-full" width="720" height="272">
+                <img src="gt-logo-mark.webp" alt="" class="gt-logo-mark" width="180" height="179">
+                <span class="label gt-compact-label" aria-hidden="true">Growing Together</span>
             </a>
 
         </nav>
