@@ -1981,6 +1981,13 @@ form {
     justify-content: center;
 }
 
+.discipleship-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+}
+
 .discipleship-logo-card {
     display: flex;
     align-items: center;
